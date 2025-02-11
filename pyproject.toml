@@ -1,0 +1,37 @@
+[project]
+name = "ambi-analysis"
+version = "0.1"
+description = "????"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.pixi.system-requirements]
+
+[tool.pixi.project]
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64", "osx-64", "osx-arm64"]
+
+[tool.pixi.pypi-dependencies]
+ambi-analysis = { path = ".", editable = true }
+
+[tool.pixi.tasks]
+
+[tool.pixi.dependencies]
+python = ">=3.11,<3.14"
+numpy = ">=1.25.2,<3"
+numba = "==0.58.1"
+scipy = ">=1.10.1,<2"
+awkward = ">=2.7.4,<3"
+uproot = ">=5.5.1,<6"
+matplotlib = ">=3.10.0,<4"
+scikit-learn = ">=1.6.1,<2"
+pyarrow = ">=19.0.0,<20"
+h5py = ">=3.12.1,<4"
+tqdm = ">=4.67.1,<5"
+pandas = ">=2.2.3,<3"
+jupyterlab = ">=4.3.5,<5"
+ipykernel = ">=6.29.5,<7"
+pip = ">=25.0.1,<26"
+pytorch = ">=2.5.1,<3"

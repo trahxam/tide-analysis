@@ -102,12 +102,11 @@ def plot_trk_metrics(data, match_metric="tmp", match_thresh=0.75, preds=["sudo",
 
             ax[0,qty_idx].set_xscale(qty_scale)
 
-            ax[1,qty_idx].hist(qty_value[true_has_match], bins=qty_bins, color=colors[pred], histtype="step")
-            ax[1,qty_idx].hist(qty_value[~true_has_match], bins=qty_bins, color=colors[pred], histtype="step")
-
+            ax[1,qty_idx].hist(qty_value[true_has_match[true_valid]], bins=qty_bins, color=colors[pred], histtype="step", density=True)
+            ax[1,qty_idx].hist(qty_value[~true_has_match[true_valid]], bins=qty_bins, color=colors[pred], histtype="step", density=True)
 
             if pred == "sudo":
-                ax[1,qty_idx].hist(qty_value, bins=qty_bins, color=colors[pred], histtype="step")
+                ax[1,qty_idx].hist(qty_value, bins=qty_bins, color=colors[pred], histtype="step", density=True)
                 ax[1,qty_idx].set_xlabel(qty_label)
                 ax[1,qty_idx].set_xscale(qty_scale)
                 # ax[1,qty_idx].set_yscale("log")
@@ -155,9 +154,6 @@ def plot_roi_metrics(data, match_metric="tmp", match_thresh=0.5, preds=["sudo", 
 
     fig, ax = plt.subplots(nrows=4, ncols=len(roi_qtys_bins) + 1)
     fig.set_size_inches(18, 6)
-
-    fig_hist, ax_hist = plt.subplots(nrows=4, ncols=len(roi_qtys_bins) + 1)
-    fig_hist.set_size_inches(18, 6)
 
     for pred_idx, pred in enumerate(preds):
         pred_valid = data[f"{pred}_valid"]

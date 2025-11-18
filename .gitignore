@@ -1,4 +1,6 @@
 __pycache__/
 data/
+testevals/
+*.parquet
 *.egg-info
 *.DS_Store

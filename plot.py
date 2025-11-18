@@ -37,9 +37,9 @@ def plot_trk_metrics(data, match_metric="tmp", match_thresh=0.75, preds=["sudo",
     fig.set_size_inches(24, 3)
 
     for pred_idx, pred in enumerate(preds):
-        pred_pix_valid = data[f"{pred}_pix_valid"]
-        pred_sct_valid = data[f"{pred}_sct_valid"]
         pred_valid = data[f"{pred}_valid"]
+        pred_pix_valid = data[f"{pred}_pix_valid"] * pred_valid.unsqueeze(-1)
+        pred_sct_valid = data[f"{pred}_sct_valid"] * pred_valid.unsqueeze(-1)
 
         # IOU has indices ordered pred, true
         scores = calc_match_scores(pred_pix_valid, pred_sct_valid, pred_valid, true_pix_valid, true_sct_valid, true_valid, match_metric)
@@ -102,6 +102,10 @@ def plot_trk_metrics(data, match_metric="tmp", match_thresh=0.75, preds=["sudo",
 
             ax[0,qty_idx].set_xscale(qty_scale)
 
+            ax[1,qty_idx].hist(qty_value[true_has_match], bins=qty_bins, color=colors[pred], histtype="step")
+            ax[1,qty_idx].hist(qty_value[~true_has_match], bins=qty_bins, color=colors[pred], histtype="step")
+
+
             if pred == "sudo":
                 ax[1,qty_idx].hist(qty_value, bins=qty_bins, color=colors[pred], histtype="step")
                 ax[1,qty_idx].set_xlabel(qty_label)
@@ -135,7 +139,6 @@ def plot_roi_metrics(data, match_metric="tmp", match_thresh=0.5, preds=["sudo", 
     roi_frac_noise_hits = roi_num_noise / roi_num_hits
     roi_frac_shared_pix = roi_num_shared_pix / data["pix_valid"].sum(-1)
 
-
     roi_qtys_bins = [
         (r"ROI $\eta$", data["roi_eta"], "linear"),
         (r"ROI $\phi$", data["roi_phi"], "linear"),
@@ -153,10 +156,14 @@ def plot_roi_metrics(data, match_metric="tmp", match_thresh=0.5, preds=["sudo", 
     fig, ax = plt.subplots(nrows=4, ncols=len(roi_qtys_bins) + 1)
     fig.set_size_inches(18, 6)
 
+    fig_hist, ax_hist = plt.subplots(nrows=4, ncols=len(roi_qtys_bins) + 1)
+    fig_hist.set_size_inches(18, 6)
+
     for pred_idx, pred in enumerate(preds):
-        pred_pix_valid = data[f"{pred}_pix_valid"]
-        pred_sct_valid = data[f"{pred}_sct_valid"]
         pred_valid = data[f"{pred}_valid"]
+        pred_pix_valid = data[f"{pred}_pix_valid"] * pred_valid.unsqueeze(-1)
+        pred_sct_valid = data[f"{pred}_sct_valid"] * pred_valid.unsqueeze(-1)
+        
 
         # IOU has indices ordered pred, true
         scores = calc_match_scores(pred_pix_valid, pred_sct_valid, pred_valid, true_pix_valid, true_sct_valid, true_valid, match_metric)
@@ -207,6 +214,7 @@ def plot_roi_metrics(data, match_metric="tmp", match_thresh=0.5, preds=["sudo", 
         roi_dup = np.nan_to_num(roi_dup, nan=0.0, copy=True)
         roi_fak = np.nan_to_num(roi_fak, nan=0.0, copy=True)
         roi_bad = np.nan_to_num(roi_bad, nan=0.0, copy=True)
+
 
         for qty_idx, (qty_label, qty_value, qty_scale) in enumerate(roi_qtys_bins):
             if qty_scale == "linear":
